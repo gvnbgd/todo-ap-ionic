@@ -1,0 +1,36 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <img src="assets/logo/app-logo.png" class="app-logo" alt="Logo">
+    </ion-buttons>
+    <ion-title>Мій ToDoApp</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="main-background">
+    
+    <ion-list lines="none" class="transparent-list">
+      <ion-item *ngFor="let todo of todos; let i = index" class="todo-card">
+        <ion-label [style.text-decoration]="todo.completed ? 'line-through' : 'none'">
+          {{ todo.title }}
+        </ion-label>
+        
+        <ion-button slot="end" fill="clear" (click)="toggleTodo(i)">
+          <ion-icon name="checkmark-circle-outline" [color]="todo.completed ? 'success' : 'medium'"></ion-icon>
+        </ion-button>
+        
+        <ion-button slot="end" fill="clear" (click)="deleteTodo(i)">
+          <ion-icon name="trash-outline" color="danger"></ion-icon>
+        </ion-button>
+      </ion-item>
+    </ion-list>
+
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fabButton>
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fabButton>
+  </ion-fab>
+</ion-content>
